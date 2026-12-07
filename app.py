@@ -78,53 +78,6 @@ if st.session_state.gdf is not None and not st.session_state.gdf.empty:
     if "pop_served" in st.session_state.gdf.columns:
         max_population = max(float(st.session_state.gdf["pop_served"].max()), 1)
 
-# def polygon_style(feature):
-#     if executed_selection == "Libraries by Population Served":
-#         population = float(feature["properties"].get("pop_served") or 0)
-
-#         return {
-#             "radius": 25 * (population / max_population) ** 0.5,
-#             "fillColor": "#3182bd",
-#             "color": "#08519c",
-#             "weight": 1.5,
-#             "fillOpacity": 0.7
-#         }
-#     if feature["geometry"]["type"] not in ["Polygon", "MultiPolygon"]:
-#         return {}
-
-#     selection = st.session_state.executed_selection
-#     props = feature["properties"]
-
-#     style = {
-#         "color": "#3388ff",
-#         "weight": 1,
-#         "fillOpacity": 0.3
-#     }
-
-#     if selection == "Nearest Library to Each Block Group":
-#         style["fillColor"] = "#3388ff"
-
-#     elif selection == "City Area Beyond Library Distance":
-#         style["fillColor"] = "#e74c3c"
-
-#     elif selection == "Block Groups Within Library Distance":
-#         style["fillColor"] = "#2ecc71"
-
-#     elif selection == "Block Groups by Residential Building Density":
-#         density = props.get("residential_density", 0) or 0
-
-#         if density > 20:
-#             style["fillColor"] = "#08519c"
-#         elif density > 10:
-#             style["fillColor"] = "#3182bd"
-#         elif density > 5:
-#             style["fillColor"] = "#6baed6"
-#         else:
-#             style["fillColor"] = "#c6dbef"
-
-#     return style
-
-
 def darken(color, factor=0.65):
     return to_hex([c * factor for c in to_rgb(color)])
 
